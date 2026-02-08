@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 300px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            padding: 16px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .header-icon {
+            width: 28px;
+            height: 28px;
+            background: #27ae60;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding: 10px 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Toggle switch */
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #27ae60;
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        .setting-group {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .setting-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .setting-desc {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .threshold-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .threshold-row-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            width: 36px;
+            flex-shrink: 0;
+        }
+
+        .threshold-row input[type="number"] {
+            width: 76px;
+            padding: 6px 8px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #2c3e50;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .threshold-row input[type="number"]:focus {
+            border-color: #27ae60;
+        }
+
+        .threshold-row input[type="number"]:disabled {
+            background: #f5f5f5;
+            color: #bbb;
+        }
+
+        .threshold-row input[type="range"] {
+            flex: 1;
+            accent-color: #27ae60;
+        }
+
+        .toggle-row.small {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+        }
+
+        .toggle-row.small .toggle-label {
+            font-size: 13px;
+        }
+
+        .max-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .max-check input[type="checkbox"] {
+            accent-color: #27ae60;
+        }
+
+        .max-check label {
+            font-size: 12px;
+            color: #7f8c8d;
+            cursor: pointer;
+        }
+
+        .status-bar {
+            text-align: center;
+            font-size: 11px;
+            color: #95a5a6;
+            padding-top: 8px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .status-bar.active {
+            color: #27ae60;
+        }
+
+        .btn-refresh {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-refresh:hover {
+            background: #219a52;
+        }
+
+        .btn-refresh:active {
+            background: #1e8449;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icon">W</div>
+        <h1>COCA 词频高亮</h1>
+    </div>
+
+    <div class="toggle-row">
+        <span class="toggle-label">启用高亮</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="toggle-enabled" checked>
+            <span class="toggle-slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-row small">
+        <span class="toggle-label">显示浮窗</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="toggle-tooltip">
+            <span class="toggle-slider"></span>
+        </label>
+    </div>
+
+    <div class="setting-group">
+        <label class="setting-label">词频范围</label>
+        <div class="threshold-row">
+            <span class="threshold-row-label">下界</span>
+            <input type="number" id="threshold-min-number" value="6000" min="1" max="60000" step="1000">
+            <input type="range" id="threshold-min-range" value="6000" min="1" max="60000" step="500">
+        </div>
+        <div class="max-check">
+            <input type="checkbox" id="enable-max">
+            <label for="enable-max">设置上界</label>
+        </div>
+        <div class="threshold-row" id="max-row">
+            <span class="threshold-row-label">上界</span>
+            <input type="number" id="threshold-max-number" value="60000" min="1" max="60000" step="1000" disabled>
+            <input type="range" id="threshold-max-range" value="60000" min="1" max="60000" step="500" disabled>
+        </div>
+        <div class="setting-desc">高亮 COCA 词频排名在此范围内的单词（排名越大越生僻）</div>
+    </div>
+
+    <button class="btn-refresh" id="btn-refresh">刷新当前页面高亮</button>
+
+    <div class="status-bar" id="status-bar">加载中...</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
